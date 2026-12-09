@@ -1,0 +1,492 @@
+/* ============================================================
+   Estilos del cuestionario de perfil de uso (/onboarding)
+   ============================================================ */
+
+.onboarding-page {
+  position: relative;
+  min-height: 100vh;
+  display: flex;
+  flex-direction: column;
+  overflow: hidden;
+}
+
+.onboarding-page::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background-image:
+    linear-gradient(var(--border) 1px, transparent 1px),
+    linear-gradient(90deg, var(--border) 1px, transparent 1px);
+  background-size: 56px 56px;
+  opacity: 0.45;
+  -webkit-mask-image: radial-gradient(ellipse 75% 75% at 50% 45%, #000 0%, transparent 82%);
+  mask-image: radial-gradient(ellipse 75% 75% at 50% 45%, #000 0%, transparent 82%);
+  pointer-events: none;
+}
+
+.onb-top-actions {
+  display: flex;
+  align-items: center;
+  gap: 14px;
+}
+
+.onb-main {
+  position: relative;
+  z-index: 1;
+  flex: 1;
+  display: flex;
+  align-items: flex-start;
+  justify-content: center;
+  padding-top: 12px;
+  padding-bottom: 64px;
+}
+
+.onb-card {
+  width: 100%;
+  max-width: 920px;
+  padding: 36px 40px;
+  background: var(--card-bg);
+  border: 1px solid var(--border-strong);
+  border-radius: var(--radius-lg);
+  box-shadow: 14px 14px 0 var(--accent-soft);
+  display: flex;
+  flex-direction: column;
+  gap: 28px;
+}
+
+.onb-greeting {
+  padding: 10px 14px;
+  border-left: 3px solid var(--accent);
+  border-radius: var(--radius);
+  background: var(--accent-soft);
+  font-size: 14px;
+  color: var(--text);
+}
+
+/* ---------- Barra de progreso ---------- */
+.onb-progress-wrap {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+  padding-bottom: 20px;
+  border-bottom: 1px solid var(--border);
+}
+
+.onb-progress-meta {
+  display: flex;
+  justify-content: space-between;
+  gap: 12px;
+  font-size: 13px;
+  color: var(--text-muted);
+}
+
+.onb-progress-meta span:first-child {
+  font-family: var(--font-display);
+  font-weight: 700;
+  color: var(--accent);
+}
+
+.onb-steps {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 12px;
+}
+
+.onb-step-btn {
+  width: 100%;
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  padding: 10px 12px;
+  border: 1px solid var(--border);
+  border-radius: var(--radius);
+  background: var(--bg);
+  color: var(--text-muted);
+  font-family: var(--font-body);
+  font-size: 13.5px;
+  text-align: left;
+  cursor: pointer;
+  transition: border-color 0.2s, color 0.2s, background 0.2s;
+}
+
+.onb-step-btn:disabled {
+  cursor: default;
+  opacity: 0.7;
+}
+
+.onb-step.activo .onb-step-btn {
+  border-color: var(--accent);
+  background: var(--accent-soft);
+  color: var(--text);
+  opacity: 1;
+}
+
+.onb-step.completado .onb-step-btn {
+  border-color: var(--border-strong);
+  color: var(--text);
+  opacity: 1;
+}
+
+.onb-step.completado .onb-step-btn:hover:not(:disabled) {
+  border-color: var(--accent);
+}
+
+.onb-step-num {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  flex-shrink: 0;
+  width: 24px;
+  height: 24px;
+  border-radius: 50%;
+  border: 1px solid var(--border-strong);
+  font-family: var(--font-display);
+  font-size: 12px;
+  font-weight: 700;
+}
+
+.onb-step.activo .onb-step-num,
+.onb-step.completado .onb-step-num {
+  background: var(--accent);
+  border-color: var(--accent);
+  color: var(--cta-fg);
+}
+
+/* ---------- Cabecera de cada paso ---------- */
+.onb-step-body {
+  display: flex;
+  flex-direction: column;
+  gap: 24px;
+}
+
+.onb-head h1 {
+  font-size: clamp(26px, 3vw, 36px);
+  line-height: 1.08;
+}
+
+.onb-head p {
+  max-width: 58ch;
+  margin-top: 10px;
+  font-size: 15.5px;
+  color: var(--text-muted);
+}
+
+.onb-badge {
+  display: inline-block;
+  margin-bottom: 10px;
+  padding: 4px 10px;
+  border-radius: var(--radius);
+  background: var(--accent-soft);
+  color: var(--accent);
+  font-family: var(--font-display);
+  font-size: 12px;
+  font-weight: 700;
+  letter-spacing: 0.05em;
+  text-transform: uppercase;
+}
+
+/* ---------- Paso 1: Tarjetas de perfil ---------- */
+.perfil-grid {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 16px;
+}
+
+.perfil-card {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 10px;
+  padding: 22px;
+  border: 1px solid var(--border-strong);
+  border-radius: var(--radius-lg);
+  background: var(--bg);
+  color: var(--text);
+  font-family: var(--font-body);
+  text-align: left;
+  cursor: pointer;
+  transition: border-color 0.2s, background 0.2s, transform 0.2s;
+}
+
+.perfil-card:hover {
+  border-color: var(--accent);
+  transform: translateY(-2px);
+}
+
+.perfil-card.activo {
+  border-color: var(--accent);
+  background: var(--accent-soft);
+  box-shadow: 0 0 0 1px var(--accent);
+}
+
+.perfil-card-top {
+  width: 100%;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+}
+
+.perfil-tag {
+  font-family: var(--font-display);
+  font-size: 11.5px;
+  font-weight: 700;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+  color: var(--accent);
+}
+
+.perfil-check {
+  font-size: 12px;
+  font-weight: 600;
+  color: var(--accent);
+}
+
+.perfil-card h2,
+.perfil-title {
+  font-family: var(--font-display);
+  font-size: 21px;
+  font-weight: 800;
+  line-height: 1.05;
+  letter-spacing: -0.02em;
+}
+
+.perfil-desc {
+  display: block;
+  font-size: 14.5px;
+  color: var(--text-muted);
+  flex: 1;
+}
+
+.perfil-meta {
+  width: 100%;
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+  margin-top: 6px;
+  padding-top: 12px;
+  border-top: 1px solid var(--border);
+  font-size: 12.5px;
+}
+
+.perfil-meta span {
+  color: var(--text-muted);
+}
+
+.perfil-meta strong {
+  color: var(--text);
+  font-weight: 600;
+}
+
+/* ---------- Paso 2 y 3: Grupos de opciones ---------- */
+.onb-fields {
+  display: grid;
+  gap: 22px;
+}
+
+.onb-field {
+  display: grid;
+  gap: 10px;
+}
+
+.onb-field-head {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: space-between;
+  align-items: baseline;
+  gap: 8px;
+}
+
+.onb-field-label {
+  font-size: 14.5px;
+  font-weight: 600;
+  color: var(--text);
+}
+
+.onb-field-hint {
+  font-size: 12.5px;
+  color: var(--text-muted);
+}
+
+.onb-pills {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+}
+
+.onb-pill {
+  display: inline-flex;
+  align-items: baseline;
+  gap: 7px;
+  padding: 10px 15px;
+  border: 1px solid var(--border-strong);
+  border-radius: var(--radius);
+  background: var(--bg);
+  color: var(--text-muted);
+  font-family: var(--font-body);
+  font-size: 14px;
+  cursor: pointer;
+  transition: border-color 0.2s, background 0.2s, color 0.2s;
+}
+
+.onb-pill small {
+  font-size: 12px;
+  opacity: 0.78;
+}
+
+.onb-pill:hover {
+  border-color: var(--accent);
+  color: var(--text);
+}
+
+.onb-pill[aria-checked="true"],
+.onb-pill[aria-pressed="true"] {
+  border-color: var(--accent);
+  background: var(--accent-soft);
+  color: var(--text);
+  font-weight: 500;
+}
+
+/* ---------- Paso 3: Resumen ---------- */
+.onb-summary {
+  padding: 20px 22px;
+  border: 1px solid var(--border-strong);
+  border-radius: var(--radius-lg);
+  background: var(--bg);
+  display: grid;
+  gap: 16px;
+}
+
+.onb-summary-head {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: space-between;
+  align-items: baseline;
+  gap: 8px;
+  padding-bottom: 12px;
+  border-bottom: 1px solid var(--border);
+}
+
+.onb-summary-head strong {
+  font-family: var(--font-display);
+  font-size: 16px;
+}
+
+.onb-summary-head span {
+  font-size: 13px;
+  color: var(--text-muted);
+}
+
+.onb-summary-list {
+  display: grid;
+  gap: 14px;
+}
+
+.onb-summary-item {
+  display: flex;
+  justify-content: space-between;
+  align-items: flex-start;
+  gap: 16px;
+}
+
+.onb-summary-item small {
+  display: block;
+  font-size: 12.5px;
+  color: var(--text-muted);
+}
+
+.onb-summary-item strong {
+  display: block;
+  margin-top: 2px;
+  font-size: 15px;
+  font-weight: 600;
+}
+
+.onb-summary-sub {
+  display: block;
+  margin-top: 2px;
+  font-size: 13.5px;
+  color: var(--text-muted);
+}
+
+.onb-edit-link {
+  padding: 4px 8px;
+  border: 0;
+  border-radius: var(--radius);
+  background: transparent;
+  color: var(--accent);
+  font-family: var(--font-body);
+  font-size: 13.5px;
+  font-weight: 500;
+  cursor: pointer;
+}
+
+.onb-edit-link:hover {
+  background: var(--accent-soft);
+}
+
+/* ---------- Pie de acciones ---------- */
+.onb-footer {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 16px;
+  padding-top: 20px;
+  border-top: 1px solid var(--border);
+}
+
+.onb-footer-left {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 12px;
+}
+
+.onb-skip-btn {
+  padding: 8px 4px;
+  border: 0;
+  background: transparent;
+  color: var(--text-muted);
+  font-family: var(--font-body);
+  font-size: 14px;
+  cursor: pointer;
+  transition: color 0.2s;
+}
+
+.onb-skip-btn:hover {
+  color: var(--text);
+  text-decoration: underline;
+}
+
+/* ---------- Responsive ---------- */
+@media (max-width: 860px) {
+  .onb-card {
+    padding: 28px 22px;
+    box-shadow: 10px 10px 0 var(--accent-soft);
+  }
+
+  .perfil-grid {
+    grid-template-columns: 1fr;
+  }
+}
+
+@media (max-width: 640px) {
+  .onb-steps {
+    grid-template-columns: 1fr;
+    gap: 8px;
+  }
+
+  .onb-footer {
+    flex-direction: column-reverse;
+    align-items: stretch;
+  }
+
+  .onb-footer-left {
+    justify-content: space-between;
+  }
+
+  .onb-footer .btn-lg {
+    width: 100%;
+  }
+}

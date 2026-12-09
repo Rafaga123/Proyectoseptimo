@@ -36,6 +36,11 @@
   justify-content: space-between;
   height: 84px;
 }
+.auth-top-actions {
+  display: flex;
+  align-items: center;
+  gap: 14px;
+}
 .auth-back {
   font-size: 14px;
   color: var(--text-muted);
