@@ -1,51 +1,40 @@
 import { useEffect } from 'react'
-import { Link, Navigate, useParams } from 'react-router-dom'
+import { Link } from 'react-router-dom'
 import Logo from '../components/shared/logo'
 import PcWireframe from '../components/shared/pc-wireframe'
+import ThemeToggle from '../components/shared/theme-toggle'
 import LoginForm from '../components/auth/login-form'
 import RegisterForm from '../components/auth/register-form'
+import { useTema } from '../hooks/use-tema'
 
-// Lee el tema guardado (mismo que usa la navbar de la landing)
-function temaGuardado(): 'dark' | 'light' {
-  try {
-    const v = localStorage.getItem('bmp-theme')
-    if (v === 'dark' || v === 'light') return v
-  } catch {
-    // silencioso
-  }
-  return window.matchMedia('(prefers-color-scheme: light)').matches ? 'light' : 'dark'
+interface AuthProps {
+  modo: 'login' | 'registro'
 }
 
-export default function Auth() {
-  const { modo } = useParams()
+export default function Auth({ modo }: AuthProps) {
+  const tema = useTema((s) => s.tema)
   const esLogin = modo === 'login'
   const esRegistro = modo === 'registro'
-
-  // Aplica el tema guardado al montar la página
-  useEffect(() => {
-    const bmp = document.querySelector('.bmp')
-    const target = bmp ?? document.documentElement
-    target.setAttribute('data-theme', temaGuardado())
-  }, [])
 
   // Al cambiar de modo en pantallas grandes, el foco pasa al primer campo.
   useEffect(() => {
     if (!window.matchMedia('(min-width: 861px)').matches) return
-    const id = esLogin ? 'login-email' : esRegistro ? 'reg-username' : null
-    if (id) document.getElementById(id)?.focus({ preventScroll: true })
+    const id = esLogin ? 'login-email' : 'reg-username'
+    document.getElementById(id)?.focus({ preventScroll: true })
   }, [esLogin, esRegistro])
 
-  if (!esLogin && !esRegistro) return <Navigate to="/" replace />
-
   return (
-    <div className="bmp auth-page">
+    <div className="bmp auth-page" data-theme={tema}>
       <header className="bmp-wrap auth-top">
         <Link to="/" aria-label="Build My PC, volver al inicio">
           <Logo />
         </Link>
-        <Link to="/" className="auth-back">
-          Volver al inicio
-        </Link>
+        <div className="auth-top-actions">
+          <ThemeToggle />
+          <Link to="/" className="auth-back">
+            Volver al inicio
+          </Link>
+        </div>
       </header>
 
       <main className="bmp-wrap auth-main">

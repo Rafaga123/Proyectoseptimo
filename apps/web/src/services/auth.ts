@@ -15,19 +15,47 @@ export interface DatosRegistro extends Credenciales {
   username: string
 }
 
-export interface Sesion {
-  ok: true
-  usuario: { email: string; username?: string }
+export interface UsuarioSesion {
+  email: string
+  username?: string
 }
 
+export interface Sesion {
+  ok: true
+  usuario: UsuarioSesion
+}
+
+const SESSION_KEY = 'bmp-session'
 const esperar = (ms: number) => new Promise<void>((resolve) => setTimeout(resolve, ms))
+
+function guardarSesion(usuario: UsuarioSesion) {
+  try {
+    localStorage.setItem(SESSION_KEY, JSON.stringify(usuario))
+  } catch {
+    // silencioso
+  }
+}
+
+export function obtenerUsuarioActual(): UsuarioSesion | null {
+  try {
+    const raw = localStorage.getItem(SESSION_KEY)
+    if (!raw) return null
+    return JSON.parse(raw) as UsuarioSesion
+  } catch {
+    return null
+  }
+}
 
 export async function iniciarSesion(datos: Credenciales): Promise<Sesion> {
   await esperar(700)
-  return { ok: true, usuario: { email: datos.email } }
+  const usuario: UsuarioSesion = { email: datos.email }
+  guardarSesion(usuario)
+  return { ok: true, usuario }
 }
 
 export async function registrarUsuario(datos: DatosRegistro): Promise<Sesion> {
   await esperar(700)
-  return { ok: true, usuario: { email: datos.email, username: datos.username } }
+  const usuario: UsuarioSesion = { email: datos.email, username: datos.username }
+  guardarSesion(usuario)
+  return { ok: true, usuario }
 }

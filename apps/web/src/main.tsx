@@ -5,6 +5,8 @@ import './index.css'
 import './styles/global.css'
 import './styles/landing.css'
 import './styles/auth.css'
+import './styles/info.css'
+import './styles/onboarding.css'
 import App from './App.tsx'
 
 createRoot(document.getElementById('root')!).render(

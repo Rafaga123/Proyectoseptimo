@@ -1,23 +1,21 @@
 import Navbar from '../components/landing/navbar'
 import Hero from '../components/landing/hero'
-import HowItWorks from '../components/landing/how-it-works'
-import Features from '../components/landing/features'
-import Profiles from '../components/landing/profiles'
+import About from '../components/landing/about'
 import CtaFinal from '../components/landing/cta-final'
 import Footer from '../components/landing/footer'
+import { useTema } from '../hooks/use-tema'
 
-// La página es solo la suma de sus secciones, en orden.
-// La clase "bmp" activa los colores y tipografías de Build My PC solo aquí,
-// para no afectar a las pantallas de Tailwind (por ejemplo, el simulador).
+// Landing ligera: presentación, simulador de ejemplo, qué es la plataforma y acceso a registro/login.
+// Las especificaciones detalladas, flujo y perfiles viven en /informacion.
 export default function Landing() {
+  const tema = useTema((s) => s.tema)
+
   return (
-    <div className="bmp">
+    <div className="bmp" data-theme={tema}>
       <Navbar />
       <main>
         <Hero />
-        <HowItWorks />
-        <Features />
-        <Profiles />
+        <About />
         <CtaFinal />
       </main>
       <Footer />
