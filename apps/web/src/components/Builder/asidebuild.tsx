@@ -1,13 +1,11 @@
 import { useState, type ReactNode } from "react"
+import {
+  CATALOG_ITEMS,
+  type BuildState,
+  type CategoryId,
+  type PcComponent,
+} from "../../data/ModelsCatalog";
 
-interface ObjectsProps {
-    name: string;
-    type: 'category' | 'component';
-    icon?: ReactNode;
-    image?: string;
-    className?: string;
-    onClick?: ()=>void;
-}
 
 
 const CpuIcon = () => (
@@ -50,16 +48,16 @@ const CasIcon = () => (
     </svg>
 )
 
-const CATEGORIES = [
-    {name: "Procesadores (CPU)", icon: <CpuIcon/>},
-    {name: "Tarjetas Gráficas (GPU)", icon: <GpuIcon/>},
-    {name: "Placas Base", icon: <MbIcon/>},
-    {name: "Memoria RAM", icon: <RamIcon/>},
-    {name: "Memoria ROM", icon: <RomIcon/>},
-    {name: "Case", icon: <CasIcon/>},
-    {name: "Adaptadores", icon: <CpuIcon/>},
-                       
-] 
+const CATEGORIES: { id: CategoryId; name: string; icon: ReactNode }[] = [
+  { id: "cpu", name: "Procesadores (CPU)", icon: <CpuIcon /> },
+  { id: "gpu", name: "Tarjetas Gráficas (GPU)", icon: <GpuIcon /> },
+  { id: "motherboard", name: "Placas Base", icon: <MbIcon /> },
+  { id: "ram", name: "Memoria RAM", icon: <RamIcon /> },
+  { id: "storage", name: "Almacenamiento", icon: <RomIcon /> },
+  { id: "cooler", name: "Refrigeración", icon: <CpuIcon /> },
+  { id: "psu", name: "Fuente de Poder", icon: <CpuIcon /> },
+  { id: "case", name: "Case", icon: <CasIcon /> },
+];
 
 interface CatalogCardProps {
     name: string;
@@ -94,55 +92,114 @@ export function CatalogCard({ name, type = 'category', icon, image, className = 
     );
 }
 
-// En tu componente Aside principal, ajustaremos la posición del botón y el ancho
-export default function Aside() {
-    const [isOpen, setIsOpen] = useState(false);
-    const drawerWidth = "w-96"; 
+export interface AsideProps {
+  isOpen: boolean;
+  onToggle: () => void;
+  build: BuildState;
+  onSelectItem: (item: PcComponent) => void;
+}
 
-    return (
-        <>
-            <button 
-                onClick={() => setIsOpen(!isOpen)} 
-                // Ajustamos la posición dinámica basada en si está abierto o cerrado
-                className={`absolute top-1/2 -translate-y-1/2 z-50 flex items-center justify-center w-8 h-24 bg-zinc-900/90 hover:bg-zinc-800 text-zinc-400 hover:text-white border-y border-r border-zinc-700/50 rounded-r-xl transition-all duration-300 shadow-2xl cursor-pointer backdrop-blur-md ${
-                    isOpen ? 'left-96' : 'left-0' 
-                }`} 
-                title={isOpen ? "Ocultar catálogo" : "Mostrar catálogo"}
-            >
-                <svg 
-                    className={`w-5 h-5 transition-transform duration-300 ${isOpen ? 'rotate-180' : 'rotate-0'}`} 
-                    fill="none" 
-                    stroke="currentColor" 
-                    viewBox="0 0 24 24"
-                >
-                    <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2.5} d="M9 5l7 7-7 7" />
-                </svg>
-            </button>
-            
-            <aside 
-                className={`absolute top-0 left-0 ${drawerWidth} h-full bg-zinc-900/95 backdrop-blur-xl border-r border-zinc-800/50 z-40 transition-transform duration-300 overflow-y-auto shadow-2xl flex flex-col ${
-                    isOpen ? 'translate-x-0' : '-translate-x-full'
-                }`}
-            >
-                {/* Cabecera sticky*/}
-                <div className="pt-8 px-8 pb-4 sticky top-0 bg-zinc-900/95 backdrop-blur-md z-10 border-b border-zinc-800/50">
-                    <h2 className="text-2xl font-bold text-white tracking-tight">Catálogo</h2>
-                    <p className="text-zinc-400 text-sm mt-1">Selecciona una categoría</p>
-                </div>
-                
-                <div className="flex-1 pb-8">
-                    <div className="grid grid-cols-2 gap-4 p-6">
-                        {CATEGORIES.map((category) => (
-                            <CatalogCard 
-                                key={category.name} 
-                                type="category" 
-                                name={category.name} 
-                                icon={category.icon} 
-                            />
-                        ))}
+export default function Aside({ isOpen, onToggle, build, onSelectItem }: AsideProps) {
+  const [selectedCategory, setSelectedCategory] = useState<CategoryId | null>(null);
+  const drawerWidth = "w-96";
+
+  const filteredItems = selectedCategory
+    ? CATALOG_ITEMS.filter((item) => item.category === selectedCategory)
+    : [];
+
+  return (
+    <>
+      <button
+        type="button"
+        onClick={onToggle}
+        className={`absolute top-1/2 -translate-y-1/2 z-50 flex items-center justify-center w-8 h-24 bg-zinc-900/90 hover:bg-zinc-800 text-zinc-400 hover:text-white border-y border-r border-zinc-700/50 rounded-r-xl transition-all duration-300 shadow-2xl cursor-pointer backdrop-blur-md ${
+          isOpen ? "left-96" : "left-0"
+        }`}
+        title={isOpen ? "Ocultar catálogo" : "Mostrar catálogo"}
+      >
+        <svg
+          className={`w-5 h-5 transition-transform duration-300 ${isOpen ? "rotate-180" : "rotate-0"}`}
+          fill="none"
+          stroke="currentColor"
+          viewBox="0 0 24 24"
+        >
+          <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2.5} d="M9 5l7 7-7 7" />
+        </svg>
+      </button>
+
+      <aside
+        className={`absolute top-0 left-0 ${drawerWidth} h-full bg-zinc-900/95 backdrop-blur-xl border-r border-zinc-800/50 z-40 transition-transform duration-300 overflow-y-auto shadow-2xl flex flex-col ${
+          isOpen ? "translate-x-0" : "-translate-x-full"
+        }`}
+      >
+        <div className="pt-8 px-6 pb-4 sticky top-0 bg-zinc-900/95 backdrop-blur-md z-10 border-b border-zinc-800/50">
+          {selectedCategory ? (
+            <div>
+              <button
+                type="button"
+                onClick={() => setSelectedCategory(null)}
+                className="text-xs text-blue-400 hover:text-blue-300 mb-2 flex items-center gap-1 cursor-pointer"
+              >
+                ← Volver a categorías
+              </button>
+              <h2 className="text-xl font-bold text-white tracking-tight">
+                {CATEGORIES.find((c) => c.id === selectedCategory)?.name}
+              </h2>
+            </div>
+          ) : (
+            <div>
+              <h2 className="text-2xl font-bold text-white tracking-tight">Catálogo</h2>
+              <p className="text-zinc-400 text-sm mt-1">Selecciona una categoría</p>
+            </div>
+          )}
+        </div>
+
+        <div className="flex-1 pb-8">
+          {!selectedCategory ? (
+            <div className="grid grid-cols-2 gap-4 p-6">
+              {CATEGORIES.map((category) => (
+                <CatalogCard
+                  key={category.id}
+                  type="category"
+                  name={category.name}
+                  icon={category.icon}
+                  onClick={() => setSelectedCategory(category.id)}
+                />
+              ))}
+            </div>
+          ) : (
+            <div className="space-y-3 p-6">
+              {filteredItems.map((item) => {
+                const isEquipped = build[selectedCategory]?.id === item.id;
+                return (
+                  <div
+                    key={item.id}
+                    onClick={() => onSelectItem(item)}
+                    className={`p-4 rounded-xl border cursor-pointer transition-all ${
+                      isEquipped
+                        ? "bg-blue-600/15 border-blue-500 text-white"
+                        : "bg-zinc-950/70 border-zinc-800 hover:border-zinc-600 text-zinc-200"
+                    }`}
+                  >
+                    <div className="flex justify-between items-start gap-2">
+                      <div>
+                        <p className="text-xs text-zinc-400">{item.brand}</p>
+                        <h4 className="font-semibold text-sm">{item.name}</h4>
+                      </div>
+                      <span className="text-emerald-400 font-bold text-sm">${item.price}</span>
                     </div>
-                </div>
-            </aside>
-        </>
-    )
+                    {isEquipped && (
+                      <span className="inline-block mt-2 text-[11px] px-2 py-0.5 rounded bg-blue-500/20 text-blue-300">
+                        Equipado
+                      </span>
+                    )}
+                  </div>
+                );
+              })}
+            </div>
+          )}
+        </div>
+      </aside>
+    </>
+  );
 }
