@@ -1,0 +1,247 @@
+/* ============================================================
+   Estilos base de Build My PC (landing, login y registro)
+
+   Dos temas: oscuro (por defecto) y claro.
+   El atributo data-theme en <html> o en .bmp cambia el tema.
+   Si no hay data-theme, se usa oscuro.
+
+   Uso:
+     <html data-theme="light">   → tema claro en toda la app
+     <div class="bmp" data-theme="light"> → solo en esta página
+
+   Los tokens viven bajo .bmp para no chocar con Tailwind ni
+   con el simulador del equipo (que no tiene .bmp).
+   ============================================================ */
+
+/* ---- Tema oscuro (por defecto) ---- */
+.bmp {
+  /* Fondos: más gris-azulado, menos negro puro */
+  --bg:        #0d1017;
+  --surface:   #13171e;
+  --surface-2: #181d26;
+  --border:    #222731;
+  --border-strong: #2d3341;
+
+  /* Texto: menos blanco puro, más cómodo */
+  --text:      #d8dce6;
+  --text-muted: #7a8395;
+
+  /* Acento: verde teal técnico */
+  --accent:       #0f8663;
+  --accent-hover: #0e7a5a;
+  --accent-soft:  rgba(14, 168, 122, 0.11);
+
+  /* Estados */
+  --ok:    #0ea87a;
+  --warn:  #c9924a;
+  --danger: #c95050;
+
+  /* Forma */
+  --radius:    6px;
+  --radius-lg: 14px;
+
+  /* Tipografía */
+  --font-display: 'Archivo', system-ui, sans-serif;
+  --font-body:    'IBM Plex Sans', system-ui, sans-serif;
+
+  /* Colores hardcodeados heredados (para reutilizarlos en landing.css y auth.css) */
+  --navbar-bg:    rgba(13, 16, 23, 0.90);
+  --bench-bg:     rgba(19, 23, 30, 0.93);
+  --card-bg:      rgba(19, 23, 30, 0.95);
+  --cta-fg:       #ffffff;
+  --wf-case-fill: rgba(13, 16, 23, 0.65);
+  --wf-board-fill: rgba(24, 29, 38, 0.80);
+
+  background: var(--bg);
+  color: var(--text);
+  font-family: var(--font-body);
+  font-size: 16px;
+  line-height: 1.6;
+  -webkit-font-smoothing: antialiased;
+}
+
+/* ---- Tema claro ---- */
+.bmp[data-theme="light"],
+[data-theme="light"] .bmp {
+  --bg:        #f0f2f7;
+  --surface:   #ffffff;
+  --surface-2: #e8ecf3;
+  --border:    #c8cedb;
+  --border-strong: #b0b8c8;
+
+  --text:      #1a2030;
+  --text-muted: #5a6478;
+
+  --accent:       #0a9068;
+  --accent-hover: #0b7d5c;
+  --accent-soft:  rgba(10, 144, 104, 0.10);
+
+  --ok:    #0a9068;
+  --warn:  #b07a2a;
+  --danger: #b53c3c;
+
+  --navbar-bg:    rgba(240, 242, 247, 0.92);
+  --bench-bg:     rgba(255, 255, 255, 0.97);
+  --card-bg:      rgba(255, 255, 255, 0.98);
+  --cta-fg:       #ffffff;
+  --wf-case-fill: rgba(232, 236, 243, 0.80);
+  --wf-board-fill: rgba(220, 225, 235, 0.90);
+}
+
+/* Respeta la preferencia del sistema si no hay data-theme explícito */
+@media (prefers-color-scheme: light) {
+  .bmp:not([data-theme]):not([data-theme="dark"]) {
+    --bg:        #f0f2f7;
+    --surface:   #ffffff;
+    --surface-2: #e8ecf3;
+    --border:    #c8cedb;
+    --border-strong: #b0b8c8;
+    --text:      #1a2030;
+    --text-muted: #5a6478;
+    --accent:       #0a9068;
+    --accent-hover: #0b7d5c;
+    --accent-soft:  rgba(10, 144, 104, 0.10);
+    --ok:    #0a9068;
+    --warn:  #b07a2a;
+    --danger: #b53c3c;
+    --navbar-bg:    rgba(240, 242, 247, 0.92);
+    --bench-bg:     rgba(255, 255, 255, 0.97);
+    --card-bg:      rgba(255, 255, 255, 0.98);
+    --cta-fg:       #ffffff;
+    --wf-case-fill: rgba(232, 236, 243, 0.80);
+    --wf-board-fill: rgba(220, 225, 235, 0.90);
+  }
+}
+
+/* Desplazamiento suave */
+html:has(.bmp) {
+  scroll-behavior: smooth;
+}
+
+/* Reglas sobre etiquetas, con especificidad mínima */
+:where(.bmp) :is(h1, h2, h3, h4) {
+  font-family: var(--font-display);
+  font-weight: 800;
+  font-stretch: 112%;
+  line-height: 1.05;
+  letter-spacing: -0.02em;
+  margin: 0;
+}
+
+:where(.bmp) p {
+  margin: 0;
+}
+
+:where(.bmp) a {
+  color: inherit;
+  text-decoration: none;
+}
+
+:where(.bmp) :is(ul, ol) {
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+/* Contenedor central */
+.bmp-wrap {
+  width: 100%;
+  max-width: 1160px;
+  margin: 0 auto;
+  padding: 0 24px;
+}
+
+/* Botones */
+.btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  padding: 11px 20px;
+  border-radius: var(--radius);
+  border: 1px solid transparent;
+  font-family: var(--font-body);
+  font-size: 15px;
+  font-weight: 500;
+  cursor: pointer;
+  transition: background 0.2s, border-color 0.2s, transform 0.2s;
+}
+
+.btn:active {
+  transform: translateY(1px);
+}
+
+.btn-primary {
+  background: var(--accent);
+  color: var(--cta-fg);
+}
+
+.btn-primary:hover {
+  background: var(--accent-hover);
+}
+
+.btn-ghost {
+  background: transparent;
+  color: var(--text);
+  border-color: var(--border-strong);
+}
+
+.btn-ghost:hover {
+  border-color: var(--accent);
+  background: var(--accent-soft);
+}
+
+.btn-dark {
+  background: var(--surface-2);
+  color: var(--text);
+  border-color: var(--border);
+}
+
+.btn-dark:hover {
+  background: var(--surface);
+}
+
+.btn-lg {
+  padding: 14px 26px;
+  font-size: 16px;
+}
+
+/* Toggle de tema */
+.theme-toggle {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 36px;
+  height: 36px;
+  border-radius: var(--radius);
+  border: 1px solid var(--border-strong);
+  background: transparent;
+  color: var(--text-muted);
+  cursor: pointer;
+  transition: border-color 0.2s, color 0.2s, background 0.2s;
+  flex-shrink: 0;
+}
+
+.theme-toggle:hover {
+  border-color: var(--accent);
+  color: var(--text);
+  background: var(--accent-soft);
+}
+
+/* Accesibilidad */
+:where(.bmp) :focus-visible {
+  outline: 2px solid var(--accent);
+  outline-offset: 2px;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html:has(.bmp) {
+    scroll-behavior: auto;
+  }
+  :where(.bmp) *,
+  :where(.bmp) *::before,
+  :where(.bmp) *::after {
+    transition: none !important;
+    animation: none !important;
+  }
+}
