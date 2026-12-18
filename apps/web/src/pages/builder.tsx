@@ -1,15 +1,14 @@
 // apps/web/src/pages/builder.tsx
+
+// Imports  Generales
 import { useMemo, useState } from 'react'
+
+// Imports de funciones propias 
 import Simulador, { type SimulatorVisualProps } from '../scene/simulator'
 import Aside from '../components/Builder/asidebuild'
 import InspectorPanel from '../components/Builder/InspectorPanel'
-import {
-  type BuildState,
-  type CategoryId,
-  INITIAL_BUILD,
-  type PcComponent,
-  buildToSimulatorModels,
-} from '../data/ModelsCatalog.tsx'
+import { type BuildState, type CategoryId, INITIAL_BUILD, type PcComponent, buildToSimulatorModels, } from '../data/ModelsCatalog.tsx'
+
 
 export default function Builder() {
   const [build, setBuild] = useState<BuildState>(INITIAL_BUILD)
@@ -37,8 +36,12 @@ export default function Builder() {
     [build]
   )
 
+  // Frontend mostrado
   return (
+    // fondo negro
     <div className="flex w-full h-screen bg-zinc-950 overflow-hidden text-white">
+
+
       <Aside
         isOpen={isAsideOpen}
         onToggle={() => setIsAsideOpen((prev) => !prev)}
@@ -46,10 +49,12 @@ export default function Builder() {
         onSelectItem={handleSelectItem}
       />
 
+
       <main className="flex-1 relative">
         <Simulador visualProps={visualProps} isAsideOpen={isAsideOpen} />
       </main>
 
+      
       <InspectorPanel build={build} onRemoveItem={handleRemoveItem} />
     </div>
   )

@@ -1,5 +1,5 @@
-// apps/web/src/data/modelsCatalog.ts
-import type { PartModelInput, SimulatorModels } from '../scene/simulator'
+// apps/web/src/data/ModelsCatalog.tsx
+import type { PartModelUrl, SimulatorModels } from '../scene/simulator'
 
 export type CategoryId = 'cpu' | 'gpu' | 'motherboard' | 'ram' | 'storage' | 'psu' | 'cooler' | 'case'
 
@@ -9,8 +9,7 @@ export interface PcComponent {
   name: string
   brand: string
   price: number
-  /** Acepta una ruta simple '/models/...' o { url, fitSize, autoGround, position, rotation, scale } */
-  glbUrl?: PartModelInput
+  glbUrl?: PartModelUrl
   specs: {
     socket?: string
     memoryType?: 'DDR4' | 'DDR5'
@@ -60,7 +59,7 @@ export const CATALOG_ITEMS: PcComponent[] = [
     name: 'Ryzen 3 4100',
     brand: 'AMD',
     price: 95,
-    glbUrl: { url: '/models/cpus/procesador_amd-ryzen3.glb', fitSize: 0.22 },
+    glbUrl: '/models/cpus/procesador_amd-ryzen3.glb',
     specs: { socket: 'AM4', memoryType: 'DDR4', tdpWatts: 65, cores: 4, threads: 8, boostGhz: 4.0, hasIntegratedGraphics: false, gamingScore: 54, workstationScore: 48 },
   },
   {
@@ -69,7 +68,7 @@ export const CATALOG_ITEMS: PcComponent[] = [
     name: 'Ryzen 5 7600',
     brand: 'AMD',
     price: 199,
-    glbUrl: { url: '/models/cpus/procesador_amd-ryzen5.glb', fitSize: 0.22 },
+    glbUrl: '/models/cpus/procesador_amd-ryzen5.glb',
     specs: { socket: 'AM5', memoryType: 'DDR5', tdpWatts: 65, cores: 6, threads: 12, boostGhz: 5.1, hasIntegratedGraphics: true, gamingScore: 78, workstationScore: 68 },
   },
   {
@@ -78,7 +77,7 @@ export const CATALOG_ITEMS: PcComponent[] = [
     name: 'Ryzen 7 7800X3D',
     brand: 'AMD',
     price: 369,
-    glbUrl: { url: '/models/cpus/procesador_amd-ryzen7.glb', fitSize: 0.22 },
+    glbUrl: '/models/cpus/procesador_amd-ryzen7.glb',
     specs: { socket: 'AM5', memoryType: 'DDR5', tdpWatts: 120, cores: 8, threads: 16, boostGhz: 5.0, hasIntegratedGraphics: true, gamingScore: 98, workstationScore: 82 },
   },
   {
@@ -87,7 +86,7 @@ export const CATALOG_ITEMS: PcComponent[] = [
     name: 'Core i3-14100F',
     brand: 'Intel',
     price: 115,
-    glbUrl: { url: '/models/cpus/procesador_intel-i3.glb', fitSize: 0.22 },
+    glbUrl: '/models/cpus/procesador_intel-i3.glb',
     specs: { socket: 'LGA1700', memoryType: 'DDR5', tdpWatts: 58, cores: 4, threads: 8, boostGhz: 4.7, hasIntegratedGraphics: false, gamingScore: 60, workstationScore: 52 },
   },
   {
@@ -96,7 +95,7 @@ export const CATALOG_ITEMS: PcComponent[] = [
     name: 'Core i5-14600K',
     brand: 'Intel',
     price: 299,
-    glbUrl: { url: '/models/cpus/procesador_intel-i5.glb', fitSize: 0.22 },
+    glbUrl: '/models/cpus/procesador_intel-i5.glb',
     specs: { socket: 'LGA1700', memoryType: 'DDR5', tdpWatts: 181, cores: 14, threads: 20, boostGhz: 5.3, hasIntegratedGraphics: true, gamingScore: 87, workstationScore: 85 },
   },
   {
@@ -105,7 +104,7 @@ export const CATALOG_ITEMS: PcComponent[] = [
     name: 'Core i7-14700K',
     brand: 'Intel',
     price: 389,
-    glbUrl: { url: '/models/cpus/procesador_intel-i7.glb', fitSize: 0.22 },
+    glbUrl: '/models/cpus/procesador_intel-i7.glb',
     specs: { socket: 'LGA1700', memoryType: 'DDR5', tdpWatts: 253, cores: 20, threads: 28, boostGhz: 5.6, hasIntegratedGraphics: true, gamingScore: 92, workstationScore: 94 },
   },
   {
@@ -114,7 +113,7 @@ export const CATALOG_ITEMS: PcComponent[] = [
     name: 'Core i9-14900K',
     brand: 'Intel',
     price: 549,
-    glbUrl: { url: '/models/cpus/procesador_intel-i9.glb', fitSize: 0.22 },
+    glbUrl: '/models/cpus/procesador_intel-i9.glb',
     specs: { socket: 'LGA1700', memoryType: 'DDR5', tdpWatts: 253, cores: 24, threads: 32, boostGhz: 6.0, hasIntegratedGraphics: true, gamingScore: 97, workstationScore: 99 },
   },
   {
@@ -123,7 +122,7 @@ export const CATALOG_ITEMS: PcComponent[] = [
     name: 'Core i9-10980XE Extreme',
     brand: 'Intel',
     price: 699,
-    glbUrl: { url: '/models/cpus/procesador_intel-i9XE.glb', fitSize: 0.24 },
+    glbUrl: '/models/cpus/procesador_intel-i9XE.glb',
     specs: { socket: 'LGA2066', memoryType: 'DDR4', tdpWatts: 165, cores: 18, threads: 36, boostGhz: 4.8, hasIntegratedGraphics: false, gamingScore: 76, workstationScore: 93 },
   },
   {
@@ -132,12 +131,12 @@ export const CATALOG_ITEMS: PcComponent[] = [
     name: 'Xeon W-2295 Workstation',
     brand: 'Intel',
     price: 899,
-    glbUrl: { url: '/models/cpus/procesador_intel-xeon.glb', fitSize: 0.24 },
+    glbUrl: '/models/cpus/procesador_intel-xeon.glb',
     specs: { socket: 'LGA2066', memoryType: 'DDR4', tdpWatts: 165, cores: 18, threads: 36, boostGhz: 4.6, hasIntegratedGraphics: false, gamingScore: 70, workstationScore: 96 },
   },
 
   // =========================================================================
-  // Placas Base (Pendientes de .glb -> usan fallback procedural)
+  // Placas Base
   // =========================================================================
   {
     id: 'mb-b550',
@@ -181,7 +180,7 @@ export const CATALOG_ITEMS: PcComponent[] = [
     name: 'GeForce GTX 1660 Super',
     brand: 'NVIDIA',
     price: 219,
-    glbUrl: { url: '/models/gpus/gpu_nvidia-gtx.glb', fitSize: 0.96 },
+    glbUrl: '/models/gpus/gpu_nvidia-gtx.glb',
     specs: { tdpWatts: 125, vramGb: 6, lengthMm: 229, gamingScore: 52, workstationScore: 46 },
     visual: { gpuTier: 'dual' },
   },
@@ -191,13 +190,13 @@ export const CATALOG_ITEMS: PcComponent[] = [
     name: 'GeForce RTX 4080 Super',
     brand: 'NVIDIA',
     price: 1099,
-    glbUrl: { url: '/models/gpus/gpu_nvidia-rtx.glb', fitSize: 1.26 },
+    glbUrl: '/models/gpus/gpu_nvidia-rtx.glb',
     specs: { tdpWatts: 320, vramGb: 16, lengthMm: 357, gamingScore: 96, workstationScore: 95 },
     visual: { gpuTier: 'triple' },
   },
 
   // =========================================================================
-  // RAM (Pendientes de .glb -> usan fallback procedural)
+  // RAM
   // =========================================================================
   {
     id: 'ram-16gb-ddr4',
@@ -228,7 +227,7 @@ export const CATALOG_ITEMS: PcComponent[] = [
   },
 
   // =========================================================================
-  // Almacenamiento (Pendientes de .glb -> usan fallback procedural)
+  // Almacenamiento
   // =========================================================================
   {
     id: 'ssd-1tb',
@@ -248,7 +247,7 @@ export const CATALOG_ITEMS: PcComponent[] = [
   },
 
   // =========================================================================
-  // Cooler (Pendientes de .glb -> usan fallback procedural)
+  // Cooler
   // =========================================================================
   {
     id: 'cooler-air',
@@ -270,7 +269,7 @@ export const CATALOG_ITEMS: PcComponent[] = [
   },
 
   // =========================================================================
-  // PSU (Pendientes de .glb -> usan fallback procedural)
+  // PSU
   // =========================================================================
   {
     id: 'psu-650',
@@ -298,7 +297,7 @@ export const CATALOG_ITEMS: PcComponent[] = [
     name: 'Chassis ATX Classic Tempered',
     brand: 'AeroCool',
     price: 79,
-    glbUrl: { url: '/models/cases/computer_case.glb', fitSize: 2.15, autoGround: true, position: [0, -1.04, 0] },
+    glbUrl: '/models/cases/computer_case.glb',
     specs: { formFactor: 'ATX', maxGpuLengthMm: 340 },
   },
   {
@@ -307,7 +306,7 @@ export const CATALOG_ITEMS: PcComponent[] = [
     name: 'MasterBox Airflow 5',
     brand: 'Cooler Master',
     price: 89,
-    glbUrl: { url: '/models/cases/computer_case_5.glb', fitSize: 2.15, autoGround: true, position: [0, -1.04, 0] },
+    glbUrl: '/models/cases/computer_case_5.glb',
     specs: { formFactor: 'ATX', maxGpuLengthMm: 350 },
   },
   {
@@ -316,7 +315,7 @@ export const CATALOG_ITEMS: PcComponent[] = [
     name: 'Obsidian Pro 8 ATX',
     brand: 'Corsair',
     price: 119,
-    glbUrl: { url: '/models/cases/computer_case_8.glb', fitSize: 2.2, autoGround: true, position: [0, -1.04, 0] },
+    glbUrl: '/models/cases/computer_case_8.glb',
     specs: { formFactor: 'ATX', maxGpuLengthMm: 370 },
   },
   {
@@ -325,7 +324,7 @@ export const CATALOG_ITEMS: PcComponent[] = [
     name: 'Lian Mesh 9 Performance',
     brand: 'Lian Li',
     price: 129,
-    glbUrl: { url: '/models/cases/computer_case_9.glb', fitSize: 2.2, autoGround: true, position: [0, -1.04, 0] },
+    glbUrl: '/models/cases/computer_case_9.glb',
     specs: { formFactor: 'ATX', maxGpuLengthMm: 380 },
   },
   {
@@ -334,7 +333,7 @@ export const CATALOG_ITEMS: PcComponent[] = [
     name: 'H6 Flow ATX Vidrio Templado',
     brand: 'NZXT',
     price: 109,
-    glbUrl: { url: '/models/cases/computer_case_10.glb', fitSize: 2.2, autoGround: true, position: [0, -1.04, 0] },
+    glbUrl: '/models/cases/computer_case_10.glb',
     specs: { formFactor: 'ATX', maxGpuLengthMm: 365 },
   },
   {
@@ -343,35 +342,20 @@ export const CATALOG_ITEMS: PcComponent[] = [
     name: 'ROG Hyperion 14 Full-Tower',
     brand: 'ASUS',
     price: 189,
-    glbUrl: { url: '/models/cases/computer_case_14.glb', fitSize: 2.25, autoGround: true, position: [0, -1.04, 0] },
+    glbUrl: '/models/cases/computer_case_14.glb',
     specs: { formFactor: 'ATX', maxGpuLengthMm: 410 },
   },
 ]
 
-export const CPU_CHIP_MODEL: PartModelInput = {
-  url: '/models/cpus/procesador_pieza.glb',
-  fitSize: 0.16,
-  rotation: [0, 0, -Math.PI / 2],
-}
+export const CPU_CHIP_MODEL: PartModelUrl = '/models/cpus/procesador_pieza.glb'
 
 /** Helper limpio para pasar los modelos activos desde builder.tsx hacia <Simulador /> */
 export function buildToSimulatorModels(build: BuildState): SimulatorModels {
-  const rawCpu = build.cpu?.glbUrl
-  const cpuBoxConfig = rawCpu
-    ? {
-        ...(typeof rawCpu === 'string' ? { url: rawCpu } : rawCpu),
-        fitSize: 0.34,
-        autoGround: true,
-        position: [0.88, -1.085, 0.48] as [number, number, number],
-        rotation: [0, -0.45, 0] as [number, number, number],
-      }
-    : undefined
-
   return {
     case: build.case?.glbUrl,
     motherboard: build.motherboard?.glbUrl,
     cpu: build.cpu ? CPU_CHIP_MODEL : undefined,
-    cpuBox: cpuBoxConfig,
+    cpuBox: build.cpu?.glbUrl,
     gpu: build.gpu?.glbUrl,
     ram: build.ram?.glbUrl,
     cooler: build.cooler?.glbUrl,

@@ -8,3 +8,6 @@ __pycache__/
 *.pyc
 .env
 apps/web/package-lock.json
+
+.opencode/
+apps/web/package-lock.json
