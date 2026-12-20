@@ -42,10 +42,12 @@ class Usuario(Base):
     __tablename__ = "usuarios"
 
     id: Mapped[int] = mapped_column(primary_key=True)
+    nombre_usuario: Mapped[str] = mapped_column(String(50), unique=True)
     correo: Mapped[str] = mapped_column(String(255), unique=True)
     contrasena_cifrada: Mapped[str] = mapped_column(String(255))  # nunca la real
     rol_id: Mapped[int] = mapped_column(ForeignKey("roles.id"))
-    perfil_id: Mapped[int] = mapped_column(ForeignKey("perfiles.id"))
+    # Puede ser nulo: un usuario nuevo o un administrador puede no tener perfil de uso.
+    perfil_id: Mapped[int | None] = mapped_column(ForeignKey("perfiles.id"))
     activo: Mapped[bool] = mapped_column(server_default=text("true"))
     ultimo_acceso: Mapped[datetime | None] = mapped_column(DateTime)
     creado_en: Mapped[datetime] = mapped_column(DateTime, server_default=func.now())
@@ -249,6 +251,7 @@ class Auditoria(Base):
         Index("ix_auditoria_fecha", "fecha"),
         Index("ix_auditoria_administrador_id", "administrador_id"),
         Index("ix_auditoria_tabla_registro", "tabla_afectada", "registro_id"),
+        Index("ix_auditoria_accion", "accion"),
     )
 
     id: Mapped[int] = mapped_column(primary_key=True)
@@ -257,4 +260,5 @@ class Auditoria(Base):
     tabla_afectada: Mapped[str] = mapped_column(String(50))  # ej: componentes
     registro_id: Mapped[int | None]  # id de la fila afectada
     detalle: Mapped[dict | None] = mapped_column(JSONB)  # valores antes y despues
+    ip_origen: Mapped[str | None] = mapped_column(String(45))  # IPv4 o IPv6
     fecha: Mapped[datetime] = mapped_column(DateTime, server_default=func.now())
