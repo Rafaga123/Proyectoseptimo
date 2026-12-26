@@ -3,6 +3,7 @@ import { useMemo, useState } from 'react'
 import Simulador, { type SimulatorVisualProps } from '../scene/simulator'
 import Aside from '../components/Builder/asidebuild'
 import InspectorPanel from '../components/Builder/InspectorPanel'
+import ChatWidget from '../components/Builder/ChatWidget'
 import {
   type BuildState,
   type CategoryId,
@@ -14,13 +15,16 @@ import {
 export default function Builder() {
   const [build, setBuild] = useState<BuildState>(INITIAL_BUILD)
   const [isAsideOpen, setIsAsideOpen] = useState(false)
+  const [componenteActivo, setComponenteActivo] = useState<PcComponent | null>(null)
 
   const handleSelectItem = (item: PcComponent) => {
     setBuild((prev) => ({ ...prev, [item.category]: item }))
+    setComponenteActivo(item)
   }
 
   const handleRemoveItem = (category: CategoryId) => {
     setBuild((prev) => ({ ...prev, [category]: null }))
+    setComponenteActivo((actual) => (actual?.category === category ? null : actual))
   }
 
   const visualProps: SimulatorVisualProps = useMemo(
@@ -51,6 +55,7 @@ export default function Builder() {
       </main>
 
       <InspectorPanel build={build} onRemoveItem={handleRemoveItem} />
+      <ChatWidget build={build} componenteActivo={componenteActivo} catalogoAbierto={isAsideOpen} />
     </div>
   )
 }

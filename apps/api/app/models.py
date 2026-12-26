@@ -49,6 +49,7 @@ class Usuario(Base):
     # Puede ser nulo: un usuario nuevo o un administrador puede no tener perfil de uso.
     perfil_id: Mapped[int | None] = mapped_column(ForeignKey("perfiles.id"))
     activo: Mapped[bool] = mapped_column(server_default=text("true"))
+    ip_registro: Mapped[str | None] = mapped_column(String(45))
     ultimo_acceso: Mapped[datetime | None] = mapped_column(DateTime)
     creado_en: Mapped[datetime] = mapped_column(DateTime, server_default=func.now())
 
@@ -262,3 +263,20 @@ class Auditoria(Base):
     detalle: Mapped[dict | None] = mapped_column(JSONB)  # valores antes y despues
     ip_origen: Mapped[str | None] = mapped_column(String(45))  # IPv4 o IPv6
     fecha: Mapped[datetime] = mapped_column(DateTime, server_default=func.now())
+
+
+class ChatMensaje(Base):
+    """Historial mínimo del chat de ayuda (para control de cuota y contexto)."""
+
+    __tablename__ = "chat_mensajes"
+    __table_args__ = (
+        Index("ix_chat_mensajes_usuario_fecha", "usuario_id", "creado_en"),
+        Index("ix_chat_mensajes_fecha", "creado_en"),
+    )
+
+    id: Mapped[int] = mapped_column(primary_key=True)
+    usuario_id: Mapped[int] = mapped_column(ForeignKey("usuarios.id", ondelete="CASCADE"))
+    rol: Mapped[str] = mapped_column(String(20))  # "usuario" o "asistente"
+    contenido: Mapped[str] = mapped_column(Text)
+    ip_origen: Mapped[str | None] = mapped_column(String(45))
+    creado_en: Mapped[datetime] = mapped_column(DateTime, server_default=func.now())

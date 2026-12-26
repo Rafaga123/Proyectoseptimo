@@ -2,7 +2,7 @@
 
 from datetime import datetime
 
-from fastapi import APIRouter, Depends, HTTPException, status
+from fastapi import APIRouter, Depends, HTTPException, Request, status
 from sqlalchemy import func, or_, select
 from sqlalchemy.orm import Session
 
@@ -13,6 +13,19 @@ from app.models import Perfil, Rol, Usuario
 from app.schemas.auth import SolicitudInicioSesion, SolicitudRegistro, TokenRespuesta, UsuarioRespuesta
 
 router = APIRouter(prefix="/auth", tags=["Autenticación"])
+
+# Limite simple para reducir abuso de multiples cuentas por misma IP.
+MAX_CUENTAS_POR_IP = 4
+
+
+def _obtener_ip(request: Request) -> str | None:
+    forwarded = request.headers.get("x-forwarded-for")
+    if forwarded:
+        # Toma la primera IP de la cadena.
+        return forwarded.split(",")[0].strip()[:45] or None
+    if request.client and request.client.host:
+        return request.client.host[:45]
+    return None
 
 
 def _respuesta_usuario(db: Session, usuario: Usuario) -> UsuarioRespuesta:
@@ -42,7 +55,7 @@ def _obtener_perfil_por_nombre(db: Session, nombre: str | None) -> Perfil | None
 
 
 @router.post("/registro", response_model=TokenRespuesta)
-def registrar_usuario(datos: SolicitudRegistro, db: Session = Depends(get_db)):
+def registrar_usuario(datos: SolicitudRegistro, request: Request, db: Session = Depends(get_db)):
     existente = db.scalar(
         select(Usuario).where(
             or_(
@@ -57,6 +70,15 @@ def registrar_usuario(datos: SolicitudRegistro, db: Session = Depends(get_db)):
             detail="El correo o el nombre de usuario ya están registrados.",
         )
 
+    ip = _obtener_ip(request)
+    if ip:
+        cuentas_misma_ip = db.scalar(select(func.count(Usuario.id)).where(Usuario.ip_registro == ip)) or 0
+        if cuentas_misma_ip >= MAX_CUENTAS_POR_IP:
+            raise HTTPException(
+                status_code=status.HTTP_429_TOO_MANY_REQUESTS,
+                detail="Se alcanzó el límite de cuentas creadas desde esta red. Inicia sesión con una cuenta existente.",
+            )
+
     rol = _obtener_rol_por_defecto(db)
     usuario = Usuario(
         nombre_usuario=datos.nombre_usuario.strip(),
@@ -65,6 +87,7 @@ def registrar_usuario(datos: SolicitudRegistro, db: Session = Depends(get_db)):
         rol_id=rol.id,
         perfil_id=None,
         activo=True,
+        ip_registro=ip,
     )
     db.add(usuario)
     db.commit()

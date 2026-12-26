@@ -8,6 +8,7 @@ import './styles/auth.css'
 import './styles/info.css'
 import './styles/onboarding.css'
 import './styles/admin.css'
+import './styles/chat.css'
 import App from './App.tsx'
 
 createRoot(document.getElementById('root')!).render(
